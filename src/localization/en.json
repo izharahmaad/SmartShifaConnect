@@ -1,0 +1,129 @@
+{
+  "app": {
+    "name": "ShifaConnect",
+    "tagline": "Smart Healing, Connected Care"
+  },
+  "common": {
+    "welcome": "Welcome",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "confirm": "Confirm",
+    "back": "Back",
+    "next": "Next",
+    "skip": "Skip",
+    "done": "Done",
+    "loading": "Loading...",
+    "noInternet": "No Internet Connection",
+    "retry": "Retry",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "viewAll": "View All",
+    "seeMore": "See More",
+    "seeLess": "See Less"
+  },
+  "onboarding": {
+    "slide1": {
+      "title": "Welcome to ShifaConnect",
+      "description": "Your trusted healthcare companion for a healthier tomorrow"
+    },
+    "slide2": {
+      "title": "Book Appointments Easily",
+      "description": "Find and book appointments with top doctors in just a few taps"
+    },
+    "slide3": {
+      "title": "Manage Health Digitally",
+      "description": "Keep track of your medical history, prescriptions, and health records"
+    },
+    "slide4": {
+      "title": "Secure & Trusted Care",
+      "description": "Your health data is encrypted and secure with us"
+    }
+  },
+  "auth": {
+    "email": "Email Address",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "fullName": "Full Name",
+    "phone": "Phone Number",
+    "role": "Select Role",
+    "patient": "Patient",
+    "doctor": "Doctor",
+    "admin": "Admin",
+    "loginTitle": "Welcome Back",
+    "loginSubtitle": "Sign in to continue",
+    "registerTitle": "Create Account",
+    "registerSubtitle": "Join ShifaConnect today",
+    "forgotPassword": "Forgot Password?",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "loginError": "Invalid email or password",
+    "registerError": "Registration failed"
+  },
+  "patient": {
+    "home": "Home",
+    "appointments": "My Appointments",
+    "doctors": "Find Doctors",
+    "profile": "Profile",
+    "upcoming": "Upcoming",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "bookAppointment": "Book Appointment",
+    "specialty": "Specialty",
+    "experience": "Years Experience",
+    "rating": "Rating",
+    "reviews": "Reviews",
+    "about": "About",
+    "availability": "Availability",
+    "selectDate": "Select Date",
+    "selectTime": "Select Time",
+    "confirmBooking": "Confirm Booking",
+    "bookingSuccess": "Appointment booked successfully"
+  },
+  "doctor": {
+    "dashboard": "Dashboard",
+    "requests": "Appointment Requests",
+    "schedule": "My Schedule",
+    "patients": "My Patients",
+    "earnings": "Earnings",
+    "todayAppointments": "Today's Appointments",
+    "pendingRequests": "Pending Requests",
+    "totalPatients": "Total Patients",
+    "setAvailability": "Set Availability",
+    "accept": "Accept",
+    "reject": "Reject",
+    "completed": "Mark Completed"
+  },
+  "admin": {
+    "dashboard": "Admin Dashboard",
+    "users": "Manage Users",
+    "allAppointments": "All Appointments",
+    "analytics": "Analytics",
+    "totalUsers": "Total Users",
+    "totalDoctors": "Total Doctors",
+    "totalPatients": "Total Patients",
+    "totalAppointments": "Total Appointments",
+    "exportData": "Export to Excel",
+    "userManagement": "User Management",
+    "systemAnalytics": "System Analytics"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "english": "English",
+    "urdu": "Urdu",
+    "theme": "Theme",
+    "light": "Light Mode",
+    "dark": "Dark Mode",
+    "notifications": "Notifications",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "help": "Help & Support",
+    "about": "About Us"
+  }
+}

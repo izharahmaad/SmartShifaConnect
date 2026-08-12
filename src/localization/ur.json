@@ -1,0 +1,129 @@
+{
+  "app": {
+    "name": "شفا کنیکٹ",
+    "tagline": "سمارٹ علاج، منسلک دیکھ بھال"
+  },
+  "common": {
+    "welcome": "خوش آمدید",
+    "login": "لاگ ان",
+    "register": "رجسٹر",
+    "logout": "لاگ آؤٹ",
+    "save": "محفوظ کریں",
+    "cancel": "منسوخ",
+    "delete": "حذف کریں",
+    "edit": "ترمیم",
+    "confirm": "تصدیق",
+    "back": "واپس",
+    "next": "اگلا",
+    "skip": "چھوڑ دیں",
+    "done": "ہو گیا",
+    "loading": "لوڈ ہو رہا ہے...",
+    "noInternet": "انٹرنیٹ کنکشن نہیں",
+    "retry": "دوبارہ کوشش",
+    "search": "تلاش",
+    "filter": "فلٹر",
+    "sort": "ترتیب",
+    "viewAll": "سب دیکھیں",
+    "seeMore": "مزید دیکھیں",
+    "seeLess": "کم دیکھیں"
+  },
+  "onboarding": {
+    "slide1": {
+      "title": "شفا کنیکٹ میں خوش آمدید",
+      "description": "صحت مند کل کے لیے آپ کا قابل اعتماد ہیلتھ کیئر ساتھی"
+    },
+    "slide2": {
+      "title": "آسانی سے اپائنٹمنٹ بک کریں",
+      "description": "چند کلکس میں بہترین ڈاکٹروں کو تلاش کریں اور اپائنٹمنٹ بک کریں"
+    },
+    "slide3": {
+      "title": "ڈیجیٹل طور پر صحت کا انتظام",
+      "description": "اپنی طبی تاریخ، نسخے اور صحت کے ریکارڈز کا ٹریک رکھیں"
+    },
+    "slide4": {
+      "title": "محفوظ اور قابل اعتماد دیکھ بھال",
+      "description": "آپ کا صحت کا ڈیٹا ہمارے پاس خفیہ اور محفوظ ہے"
+    }
+  },
+  "auth": {
+    "email": "ای میل ایڈریس",
+    "password": "پاس ورڈ",
+    "confirmPassword": "پاس ورڈ تصدیق",
+    "fullName": "پورا نام",
+    "phone": "فون نمبر",
+    "role": "کردار منتخب کریں",
+    "patient": "مریض",
+    "doctor": "ڈاکٹر",
+    "admin": "ایڈمن",
+    "loginTitle": "خوش آمدید",
+    "loginSubtitle": "جاری رکھنے کے لیے سائن ان کریں",
+    "registerTitle": "اکاؤنٹ بنائیں",
+    "registerSubtitle": "آج ہی شفا کنیکٹ میں شامل ہوں",
+    "forgotPassword": "پاس ورڈ بھول گئے؟",
+    "noAccount": "اکاؤنٹ نہیں ہے؟",
+    "haveAccount": "پہلے سے اکاؤنٹ ہے؟",
+    "loginError": "غلط ای میل یا پاس ورڈ",
+    "registerError": "رجسٹریشن ناکام"
+  },
+  "patient": {
+    "home": "ہوم",
+    "appointments": "میری اپائنٹمنٹس",
+    "doctors": "ڈاکٹر تلاش کریں",
+    "profile": "پروفائل",
+    "upcoming": "آنے والی",
+    "completed": "مکمل",
+    "cancelled": "منسوخ",
+    "bookAppointment": "اپائنٹمنٹ بک کریں",
+    "specialty": "تخصص",
+    "experience": "سال کا تجربہ",
+    "rating": "ریٹنگ",
+    "reviews": "جائزے",
+    "about": "متعلق",
+    "availability": "دستیابی",
+    "selectDate": "تاریخ منتخب کریں",
+    "selectTime": "وقت منتخب کریں",
+    "confirmBooking": "بکنگ تصدیق",
+    "bookingSuccess": "اپائنٹمنٹ کامیابی سے بک ہو گئی"
+  },
+  "doctor": {
+    "dashboard": "ڈیش بورڈ",
+    "requests": "اپائنٹمنٹ درخواستیں",
+    "schedule": "میرا شیڈول",
+    "patients": "میرے مریض",
+    "earnings": "آمدنی",
+    "todayAppointments": "آج کی اپائنٹمنٹس",
+    "pendingRequests": "زیر التوا درخواستیں",
+    "totalPatients": "کل مریض",
+    "setAvailability": "دستیابی سیٹ کریں",
+    "accept": "قبول کریں",
+    "reject": "رد کریں",
+    "completed": "مکمل نشان زد"
+  },
+  "admin": {
+    "dashboard": "ایڈمن ڈیش بورڈ",
+    "users": "صارفین کا انتظام",
+    "allAppointments": "تمام اپائنٹمنٹس",
+    "analytics": "تجزیات",
+    "totalUsers": "کل صارفین",
+    "totalDoctors": "کل ڈاکٹر",
+    "totalPatients": "کل مریض",
+    "totalAppointments": "کل اپائنٹمنٹس",
+    "exportData": "ایکسل میں برآمد",
+    "userManagement": "صارفین کا انتظام",
+    "systemAnalytics": "سسٹم تجزیات"
+  },
+  "settings": {
+    "title": "ترتیبات",
+    "language": "زبان",
+    "english": "انگریزی",
+    "urdu": "اردو",
+    "theme": "تھیم",
+    "light": "لائٹ موڈ",
+    "dark": "ڈارک موڈ",
+    "notifications": "اطلاعات",
+    "privacy": "رازداری کی پالیسی",
+    "terms": "سروس کی شرائط",
+    "help": "مدد اور معاونت",
+    "about": "ہمارے بارے میں"
+  }
+}
