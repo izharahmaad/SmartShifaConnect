@@ -3,7 +3,7 @@
 
 <img src="https://img.shields.io/badge/Smart%20ShifaConnect-v1.0.0-16a085?style=for-the-badge&logo=heart&logoColor=white" alt="Smart ShifaConnect" />
 
-# 🏥 Smart ShifaConnect
+# Smart ShifaConnect
 
 ### *Modern Digital Healthcare & Appointment Management Platform*
 
