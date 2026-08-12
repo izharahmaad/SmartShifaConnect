@@ -1,837 +1,248 @@
+````markdown
+# 🏥 Smart ShifaConnect
 
-```
-ShifaConnect
-├─ app.json
-├─ App.tsx
-├─ assets
-│  ├─ favicon.png
-│  ├─ fonts
-│  │  ├─ Poppins-Black.ttf
-│  │  ├─ Poppins-BlackItalic.ttf
-│  │  ├─ Poppins-Bold.ttf
-│  │  ├─ Poppins-BoldItalic.ttf
-│  │  ├─ Poppins-ExtraBold.ttf
-│  │  ├─ Poppins-ExtraBoldItalic.ttf
-│  │  ├─ Poppins-ExtraLight.ttf
-│  │  ├─ Poppins-ExtraLightItalic.ttf
-│  │  ├─ Poppins-Italic.ttf
-│  │  ├─ Poppins-Light.ttf
-│  │  ├─ Poppins-LightItalic.ttf
-│  │  ├─ Poppins-Medium.ttf
-│  │  ├─ Poppins-MediumItalic.ttf
-│  │  ├─ Poppins-Regular.ttf
-│  │  ├─ Poppins-SemiBold.ttf
-│  │  ├─ Poppins-SemiBoldItalic.ttf
-│  │  ├─ Poppins-Thin.ttf
-│  │  └─ Poppins-ThinItalic.ttf
-│  ├─ icon.png
-│  └─ splash-icon.png
-├─ index.ts
-├─ metro.config.js
-├─ package-lock.json
-├─ package.json
-├─ src
-│  ├─ assets
-│  │  ├─ fonts
-│  │  │  ├─ Poppins-Black.ttf
-│  │  │  ├─ Poppins-BlackItalic.ttf
-│  │  │  ├─ Poppins-Bold.ttf
-│  │  │  ├─ Poppins-BoldItalic.ttf
-│  │  │  ├─ Poppins-ExtraBold.ttf
-│  │  │  ├─ Poppins-ExtraBoldItalic.ttf
-│  │  │  ├─ Poppins-ExtraLight.ttf
-│  │  │  ├─ Poppins-ExtraLightItalic.ttf
-│  │  │  ├─ Poppins-Italic.ttf
-│  │  │  ├─ Poppins-Light.ttf
-│  │  │  ├─ Poppins-LightItalic.ttf
-│  │  │  ├─ Poppins-Medium.ttf
-│  │  │  ├─ Poppins-MediumItalic.ttf
-│  │  │  ├─ Poppins-Regular.ttf
-│  │  │  ├─ Poppins-SemiBold.ttf
-│  │  │  ├─ Poppins-SemiBoldItalic.ttf
-│  │  │  ├─ Poppins-Thin.ttf
-│  │  │  └─ Poppins-ThinItalic.ttf
-│  │  └─ images
-│  │     └─ logo.png
-│  ├─ components
-│  │  ├─ AppointmentCard.tsx
-│  │  ├─ DoctorCard.tsx
-│  │  ├─ EmptyState.tsx
-│  │  ├─ GlassmorphicCard.tsx
-│  │  ├─ GradientButton.tsx
-│  │  ├─ Header.tsx
-│  │  ├─ NetworkStatus.tsx
-│  │  ├─ SearchBar.tsx
-│  │  ├─ ShifaLogo.tsx
-│  │  ├─ SkeletonLoader.tsx
-│  │  ├─ StatCard.tsx
-│  │  ├─ StatusBadge.tsx
-│  │  └─ Toast.tsx
-│  ├─ context
-│  │  ├─ AuthContext.tsx
-│  │  ├─ LanguageContext.tsx
-│  │  └─ ThemeContext.tsx
-│  ├─ firebase
-│  │  └─ config.ts
-│  ├─ hooks
-│  │  ├─ useAuth.ts
-│  │  ├─ useLanguage.ts
-│  │  ├─ useNetwork.ts
-│  │  └─ useTheme.ts
-│  ├─ localization
-│  │  ├─ en.json
-│  │  ├─ index.ts
-│  │  └─ ur.json
-│  ├─ navigation
-│  │  ├─ AdminNavigator.tsx
-│  │  ├─ AppNavigator.tsx
-│  │  ├─ AuthNavigator.tsx
-│  │  ├─ DoctorNavigator.tsx
-│  │  └─ PatientNavigator.tsx
-│  ├─ screens
-│  │  ├─ admin
-│  │  │  ├─ AdminDashboardScreen.tsx
-│  │  │  ├─ AdminNotificationsScreen.tsx
-│  │  │  ├─ AdminSettingsScreen.tsx
-│  │  │  ├─ AllAppointmentsScreen.tsx
-│  │  │  ├─ AnalyticsScreen.tsx
-│  │  │  ├─ ManageDoctorsScreen.tsx
-│  │  │  └─ ManageUsersScreen.tsx
-│  │  ├─ auth
-│  │  │  ├─ ForgotPasswordScreen.tsx
-│  │  │  ├─ LoginScreen.tsx
-│  │  │  ├─ RegisterScreen.tsx
-│  │  │  └─ RoleSelectScreen.tsx
-│  │  ├─ doctor
-│  │  │  ├─ AppointmentRequestsScreen.tsx
-│  │  │  ├─ DoctorDashboardScreen.tsx
-│  │  │  ├─ DoctorSettingsScreen.tsx
-│  │  │  ├─ EarningsScreen.tsx
-│  │  │  ├─ ManageScheduleScreen.tsx
-│  │  │  └─ PatientHistoryScreen.tsx
-│  │  ├─ onboarding
-│  │  │  └─ OnboardingScreen.tsx
-│  │  ├─ patient
-│  │  │  ├─ AboutScreen.tsx
-│  │  │  ├─ AppointmentDetailScreen.tsx
-│  │  │  ├─ BookAppointmentScreen.tsx
-│  │  │  ├─ DoctorDetailScreen.tsx
-│  │  │  ├─ EditProfileScreen.tsx
-│  │  │  ├─ HelpSupportScreen.tsx
-│  │  │  ├─ MedicalRecordsScreen.tsx
-│  │  │  ├─ MyAppointmentsScreen.tsx
-│  │  │  ├─ NotificationSettingsScreen.tsx
-│  │  │  ├─ PatientHomeScreen.tsx
-│  │  │  ├─ PatientProfileScreen.tsx
-│  │  │  ├─ PatientSettingsScreen.tsx
-│  │  │  ├─ PaymentMethodsScreen.tsx
-│  │  │  ├─ PrivacyPolicyScreen.tsx
-│  │  │  ├─ PrivacySettingsScreen.tsx
-│  │  │  ├─ SavedDoctorsScreen.tsx
-│  │  │  └─ SearchDoctorScreen.tsx
-│  │  └─ SplashScreen.tsx
-│  ├─ services
-│  │  ├─ firebase.ts
-│  │  ├─ notifications.ts
-│  │  └─ storage.ts
-│  ├─ theme
-│  │  ├─ colors.ts
-│  │  ├─ index.ts
-│  │  ├─ spacing.ts
-│  │  └─ typography.ts
-│  ├─ types
-│  │  └─ index.ts
-│  └─ utils
-│     ├─ constants.ts
-│     └─ helpers.ts
-├─ structure.txt
-└─ tsconfig.json
+### Modern Digital Healthcare & Appointment Management App
 
-```
-```
-ShifaConnect
-├─ app.json
-├─ App.tsx
-├─ assets
-│  ├─ favicon.png
-│  ├─ fonts
-│  │  ├─ Poppins-Black.ttf
-│  │  ├─ Poppins-BlackItalic.ttf
-│  │  ├─ Poppins-Bold.ttf
-│  │  ├─ Poppins-BoldItalic.ttf
-│  │  ├─ Poppins-ExtraBold.ttf
-│  │  ├─ Poppins-ExtraBoldItalic.ttf
-│  │  ├─ Poppins-ExtraLight.ttf
-│  │  ├─ Poppins-ExtraLightItalic.ttf
-│  │  ├─ Poppins-Italic.ttf
-│  │  ├─ Poppins-Light.ttf
-│  │  ├─ Poppins-LightItalic.ttf
-│  │  ├─ Poppins-Medium.ttf
-│  │  ├─ Poppins-MediumItalic.ttf
-│  │  ├─ Poppins-Regular.ttf
-│  │  ├─ Poppins-SemiBold.ttf
-│  │  ├─ Poppins-SemiBoldItalic.ttf
-│  │  ├─ Poppins-Thin.ttf
-│  │  └─ Poppins-ThinItalic.ttf
-│  ├─ icon.png
-│  └─ splash-icon.png
-├─ index.ts
-├─ metro.config.js
-├─ package-lock.json
-├─ package.json
-├─ README.md
-├─ src
-│  ├─ assets
-│  │  ├─ fonts
-│  │  │  ├─ Poppins-Black.ttf
-│  │  │  ├─ Poppins-BlackItalic.ttf
-│  │  │  ├─ Poppins-Bold.ttf
-│  │  │  ├─ Poppins-BoldItalic.ttf
-│  │  │  ├─ Poppins-ExtraBold.ttf
-│  │  │  ├─ Poppins-ExtraBoldItalic.ttf
-│  │  │  ├─ Poppins-ExtraLight.ttf
-│  │  │  ├─ Poppins-ExtraLightItalic.ttf
-│  │  │  ├─ Poppins-Italic.ttf
-│  │  │  ├─ Poppins-Light.ttf
-│  │  │  ├─ Poppins-LightItalic.ttf
-│  │  │  ├─ Poppins-Medium.ttf
-│  │  │  ├─ Poppins-MediumItalic.ttf
-│  │  │  ├─ Poppins-Regular.ttf
-│  │  │  ├─ Poppins-SemiBold.ttf
-│  │  │  ├─ Poppins-SemiBoldItalic.ttf
-│  │  │  ├─ Poppins-Thin.ttf
-│  │  │  └─ Poppins-ThinItalic.ttf
-│  │  └─ images
-│  │     └─ logo.png
-│  ├─ components
-│  │  ├─ AppointmentCard.tsx
-│  │  ├─ DoctorCard.tsx
-│  │  ├─ EmptyState.tsx
-│  │  ├─ GlassmorphicCard.tsx
-│  │  ├─ GradientButton.tsx
-│  │  ├─ Header.tsx
-│  │  ├─ NetworkStatus.tsx
-│  │  ├─ SearchBar.tsx
-│  │  ├─ ShifaLogo.tsx
-│  │  ├─ SkeletonLoader.tsx
-│  │  ├─ StatCard.tsx
-│  │  ├─ StatusBadge.tsx
-│  │  └─ Toast.tsx
-│  ├─ context
-│  │  ├─ AuthContext.tsx
-│  │  ├─ LanguageContext.tsx
-│  │  └─ ThemeContext.tsx
-│  ├─ firebase
-│  │  └─ config.ts
-│  ├─ hooks
-│  │  ├─ useAuth.ts
-│  │  ├─ useLanguage.ts
-│  │  ├─ useNetwork.ts
-│  │  └─ useTheme.ts
-│  ├─ localization
-│  │  ├─ en.json
-│  │  ├─ index.ts
-│  │  └─ ur.json
-│  ├─ navigation
-│  │  ├─ AdminNavigator.tsx
-│  │  ├─ AppNavigator.tsx
-│  │  ├─ AuthNavigator.tsx
-│  │  ├─ DoctorNavigator.tsx
-│  │  └─ PatientNavigator.tsx
-│  ├─ screens
-│  │  ├─ admin
-│  │  │  ├─ AdminDashboardScreen.tsx
-│  │  │  ├─ AdminNotificationsScreen.tsx
-│  │  │  ├─ AdminSettingsScreen.tsx
-│  │  │  ├─ AllAppointmentsScreen.tsx
-│  │  │  ├─ AnalyticsScreen.tsx
-│  │  │  ├─ ManageDoctorsScreen.tsx
-│  │  │  └─ ManageUsersScreen.tsx
-│  │  ├─ auth
-│  │  │  ├─ ForgotPasswordScreen.tsx
-│  │  │  ├─ LoginScreen.tsx
-│  │  │  ├─ RegisterScreen.tsx
-│  │  │  └─ RoleSelectScreen.tsx
-│  │  ├─ doctor
-│  │  │  ├─ AppointmentRequestsScreen.tsx
-│  │  │  ├─ DoctorDashboardScreen.tsx
-│  │  │  ├─ DoctorSettingsScreen.tsx
-│  │  │  ├─ EarningsScreen.tsx
-│  │  │  ├─ ManageScheduleScreen.tsx
-│  │  │  └─ PatientHistoryScreen.tsx
-│  │  ├─ onboarding
-│  │  │  └─ OnboardingScreen.tsx
-│  │  ├─ patient
-│  │  │  ├─ AboutScreen.tsx
-│  │  │  ├─ AppointmentDetailScreen.tsx
-│  │  │  ├─ BookAppointmentScreen.tsx
-│  │  │  ├─ DoctorDetailScreen.tsx
-│  │  │  ├─ EditProfileScreen.tsx
-│  │  │  ├─ HelpSupportScreen.tsx
-│  │  │  ├─ MedicalRecordsScreen.tsx
-│  │  │  ├─ MyAppointmentsScreen.tsx
-│  │  │  ├─ NotificationSettingsScreen.tsx
-│  │  │  ├─ PatientHomeScreen.tsx
-│  │  │  ├─ PatientProfileScreen.tsx
-│  │  │  ├─ PatientSettingsScreen.tsx
-│  │  │  ├─ PaymentMethodsScreen.tsx
-│  │  │  ├─ PrivacyPolicyScreen.tsx
-│  │  │  ├─ PrivacySettingsScreen.tsx
-│  │  │  ├─ SavedDoctorsScreen.tsx
-│  │  │  └─ SearchDoctorScreen.tsx
-│  │  └─ SplashScreen.tsx
-│  ├─ services
-│  │  ├─ firebase.ts
-│  │  ├─ notifications.ts
-│  │  └─ storage.ts
-│  ├─ theme
-│  │  ├─ colors.ts
-│  │  ├─ index.ts
-│  │  ├─ spacing.ts
-│  │  └─ typography.ts
-│  ├─ types
-│  │  └─ index.ts
-│  └─ utils
-│     ├─ constants.ts
-│     └─ helpers.ts
-├─ structure.txt
-└─ tsconfig.json
+Smart ShifaConnect is a professional mobile healthcare application built with **React Native, TypeScript, Expo, and Firebase**. It connects patients, doctors, and administrators through a centralized platform for doctor discovery, appointment management, scheduling, and healthcare administration.
 
-```
-```
-ShifaConnect
-├─ app.json
-├─ App.tsx
-├─ assets
-│  ├─ favicon.png
-│  ├─ icon.png
-│  └─ splash-icon.png
-├─ eas.json
-├─ firebase-debug.log
-├─ firebase.json
-├─ functions
-│  ├─ index.js
-│  └─ package.json
-├─ index.ts
-├─ metro.config.js
-├─ package-lock.json
-├─ package.json
-├─ README.md
-├─ src
-│  ├─ assets
-│  │  ├─ fonts
-│  │  │  ├─ Poppins-Black.ttf
-│  │  │  ├─ Poppins-BlackItalic.ttf
-│  │  │  ├─ Poppins-Bold.ttf
-│  │  │  ├─ Poppins-BoldItalic.ttf
-│  │  │  ├─ Poppins-ExtraBold.ttf
-│  │  │  ├─ Poppins-ExtraBoldItalic.ttf
-│  │  │  ├─ Poppins-ExtraLight.ttf
-│  │  │  ├─ Poppins-ExtraLightItalic.ttf
-│  │  │  ├─ Poppins-Italic.ttf
-│  │  │  ├─ Poppins-Light.ttf
-│  │  │  ├─ Poppins-LightItalic.ttf
-│  │  │  ├─ Poppins-Medium.ttf
-│  │  │  ├─ Poppins-MediumItalic.ttf
-│  │  │  ├─ Poppins-Regular.ttf
-│  │  │  ├─ Poppins-SemiBold.ttf
-│  │  │  ├─ Poppins-SemiBoldItalic.ttf
-│  │  │  ├─ Poppins-Thin.ttf
-│  │  │  └─ Poppins-ThinItalic.ttf
-│  │  └─ images
-│  │     └─ logo.png
-│  ├─ components
-│  │  ├─ AppointmentCard.tsx
-│  │  ├─ DoctorCard.tsx
-│  │  ├─ EmptyState.tsx
-│  │  ├─ GlassmorphicCard.tsx
-│  │  ├─ GradientButton.tsx
-│  │  ├─ Header.tsx
-│  │  ├─ NetworkStatus.tsx
-│  │  ├─ SearchBar.tsx
-│  │  ├─ ShifaLogo.tsx
-│  │  ├─ SkeletonLoader.tsx
-│  │  ├─ StatCard.tsx
-│  │  ├─ StatusBadge.tsx
-│  │  └─ Toast.tsx
-│  ├─ context
-│  │  ├─ AuthContext.tsx
-│  │  ├─ LanguageContext.tsx
-│  │  └─ ThemeContext.tsx
-│  ├─ firebase
-│  │  └─ config.ts
-│  ├─ hooks
-│  │  ├─ useAuth.ts
-│  │  ├─ useLanguage.ts
-│  │  ├─ useNetwork.ts
-│  │  └─ useTheme.ts
-│  ├─ localization
-│  │  ├─ en.json
-│  │  ├─ index.ts
-│  │  └─ ur.json
-│  ├─ navigation
-│  │  ├─ AdminNavigator.tsx
-│  │  ├─ AppNavigator.tsx
-│  │  ├─ AuthNavigator.tsx
-│  │  ├─ DoctorNavigator.tsx
-│  │  └─ PatientNavigator.tsx
-│  ├─ screens
-│  │  ├─ admin
-│  │  │  ├─ AdminDashboardScreen.tsx
-│  │  │  ├─ AdminNotificationsScreen.tsx
-│  │  │  ├─ AdminSettingsScreen.tsx
-│  │  │  ├─ AllAppointmentsScreen.tsx
-│  │  │  ├─ AnalyticsScreen.tsx
-│  │  │  ├─ ManageDoctorsScreen.tsx
-│  │  │  └─ ManageUsersScreen.tsx
-│  │  ├─ auth
-│  │  │  ├─ ForgotPasswordScreen.tsx
-│  │  │  ├─ LoginScreen.tsx
-│  │  │  ├─ RegisterScreen.tsx
-│  │  │  └─ RoleSelectScreen.tsx
-│  │  ├─ doctor
-│  │  │  ├─ AppointmentRequestsScreen.tsx
-│  │  │  ├─ DoctorDashboardScreen.tsx
-│  │  │  ├─ DoctorSettingsScreen.tsx
-│  │  │  ├─ EarningsScreen.tsx
-│  │  │  ├─ ManageScheduleScreen.tsx
-│  │  │  └─ PatientHistoryScreen.tsx
-│  │  ├─ onboarding
-│  │  │  └─ OnboardingScreen.tsx
-│  │  ├─ patient
-│  │  │  ├─ AboutScreen.tsx
-│  │  │  ├─ AppointmentDetailScreen.tsx
-│  │  │  ├─ BookAppointmentScreen.tsx
-│  │  │  ├─ DoctorDetailScreen.tsx
-│  │  │  ├─ EditProfileScreen.tsx
-│  │  │  ├─ HelpSupportScreen.tsx
-│  │  │  ├─ MedicalRecordsScreen.tsx
-│  │  │  ├─ MyAppointmentsScreen.tsx
-│  │  │  ├─ NotificationSettingsScreen.tsx
-│  │  │  ├─ PatientHomeScreen.tsx
-│  │  │  ├─ PatientProfileScreen.tsx
-│  │  │  ├─ PatientSettingsScreen.tsx
-│  │  │  ├─ PaymentMethodsScreen.tsx
-│  │  │  ├─ PrivacyPolicyScreen.tsx
-│  │  │  ├─ PrivacySettingsScreen.tsx
-│  │  │  ├─ SavedDoctorsScreen.tsx
-│  │  │  ├─ SearchDoctorScreen.tsx
-│  │  │  └─ TermsScreen.tsx
-│  │  └─ SplashScreen.tsx
-│  ├─ services
-│  │  ├─ firebase.ts
-│  │  ├─ notifications.ts
-│  │  └─ storage.ts
-│  ├─ theme
-│  │  ├─ colors.ts
-│  │  ├─ index.ts
-│  │  ├─ spacing.ts
-│  │  └─ typography.ts
-│  ├─ types
-│  │  └─ index.ts
-│  └─ utils
-│     ├─ constants.ts
-│     └─ helpers.ts
-├─ structure.txt
-└─ tsconfig.json
+## ✨ Features
 
-```
-```
-ShifaConnect
-├─ app.json
-├─ App.tsx
-├─ assets
-│  ├─ favicon.png
-│  ├─ icon.png
-│  └─ splash-icon.png
-├─ eas.json
-├─ index.ts
-├─ metro.config.js
-├─ package-lock.json
-├─ package.json
-├─ README.md
-├─ src
-│  ├─ assets
-│  │  ├─ fonts
-│  │  │  ├─ Poppins-Black.ttf
-│  │  │  ├─ Poppins-BlackItalic.ttf
-│  │  │  ├─ Poppins-Bold.ttf
-│  │  │  ├─ Poppins-BoldItalic.ttf
-│  │  │  ├─ Poppins-ExtraBold.ttf
-│  │  │  ├─ Poppins-ExtraBoldItalic.ttf
-│  │  │  ├─ Poppins-ExtraLight.ttf
-│  │  │  ├─ Poppins-ExtraLightItalic.ttf
-│  │  │  ├─ Poppins-Italic.ttf
-│  │  │  ├─ Poppins-Light.ttf
-│  │  │  ├─ Poppins-LightItalic.ttf
-│  │  │  ├─ Poppins-Medium.ttf
-│  │  │  ├─ Poppins-MediumItalic.ttf
-│  │  │  ├─ Poppins-Regular.ttf
-│  │  │  ├─ Poppins-SemiBold.ttf
-│  │  │  ├─ Poppins-SemiBoldItalic.ttf
-│  │  │  ├─ Poppins-Thin.ttf
-│  │  │  └─ Poppins-ThinItalic.ttf
-│  │  └─ images
-│  │     └─ logo.png
-│  ├─ components
-│  │  ├─ AppointmentCard.tsx
-│  │  ├─ DoctorCard.tsx
-│  │  ├─ EmptyState.tsx
-│  │  ├─ GlassmorphicCard.tsx
-│  │  ├─ GradientButton.tsx
-│  │  ├─ Header.tsx
-│  │  ├─ NetworkStatus.tsx
-│  │  ├─ SearchBar.tsx
-│  │  ├─ ShifaLogo.tsx
-│  │  ├─ SkeletonLoader.tsx
-│  │  ├─ StatCard.tsx
-│  │  ├─ StatusBadge.tsx
-│  │  └─ Toast.tsx
-│  ├─ context
-│  │  ├─ AuthContext.tsx
-│  │  ├─ LanguageContext.tsx
-│  │  └─ ThemeContext.tsx
-│  ├─ firebase
-│  │  └─ config.ts
-│  ├─ hooks
-│  │  ├─ useAuth.ts
-│  │  ├─ useLanguage.ts
-│  │  ├─ useNetwork.ts
-│  │  └─ useTheme.ts
-│  ├─ localization
-│  │  ├─ en.json
-│  │  ├─ index.ts
-│  │  └─ ur.json
-│  ├─ navigation
-│  │  ├─ AdminNavigator.tsx
-│  │  ├─ AppNavigator.tsx
-│  │  ├─ AuthNavigator.tsx
-│  │  ├─ DoctorNavigator.tsx
-│  │  └─ PatientNavigator.tsx
-│  ├─ screens
-│  │  ├─ admin
-│  │  │  ├─ AdminDashboardScreen.tsx
-│  │  │  ├─ AdminNotificationsScreen.tsx
-│  │  │  ├─ AdminSettingsScreen.tsx
-│  │  │  ├─ AllAppointmentsScreen.tsx
-│  │  │  ├─ AnalyticsScreen.tsx
-│  │  │  ├─ ManageDoctorsScreen.tsx
-│  │  │  └─ ManageUsersScreen.tsx
-│  │  ├─ auth
-│  │  │  ├─ ForgotPasswordScreen.tsx
-│  │  │  ├─ LoginScreen.tsx
-│  │  │  ├─ RegisterScreen.tsx
-│  │  │  └─ RoleSelectScreen.tsx
-│  │  ├─ doctor
-│  │  │  ├─ AppointmentRequestsScreen.tsx
-│  │  │  ├─ DoctorDashboardScreen.tsx
-│  │  │  ├─ DoctorSettingsScreen.tsx
-│  │  │  ├─ EarningsScreen.tsx
-│  │  │  ├─ ManageScheduleScreen.tsx
-│  │  │  └─ PatientHistoryScreen.tsx
-│  │  ├─ onboarding
-│  │  │  └─ OnboardingScreen.tsx
-│  │  ├─ patient
-│  │  │  ├─ AboutScreen.tsx
-│  │  │  ├─ AppointmentDetailScreen.tsx
-│  │  │  ├─ BookAppointmentScreen.tsx
-│  │  │  ├─ DoctorDetailScreen.tsx
-│  │  │  ├─ EditProfileScreen.tsx
-│  │  │  ├─ HelpSupportScreen.tsx
-│  │  │  ├─ MedicalRecordsScreen.tsx
-│  │  │  ├─ MyAppointmentsScreen.tsx
-│  │  │  ├─ NotificationSettingsScreen.tsx
-│  │  │  ├─ PatientHomeScreen.tsx
-│  │  │  ├─ PatientProfileScreen.tsx
-│  │  │  ├─ PatientSettingsScreen.tsx
-│  │  │  ├─ PaymentMethodsScreen.tsx
-│  │  │  ├─ PrivacyPolicyScreen.tsx
-│  │  │  ├─ PrivacySettingsScreen.tsx
-│  │  │  ├─ SavedDoctorsScreen.tsx
-│  │  │  ├─ SearchDoctorScreen.tsx
-│  │  │  └─ TermsScreen.tsx
-│  │  └─ SplashScreen.tsx
-│  ├─ services
-│  │  ├─ firebase.ts
-│  │  ├─ notifications.ts
-│  │  └─ storage.ts
-│  ├─ theme
-│  │  ├─ colors.ts
-│  │  ├─ index.ts
-│  │  ├─ spacing.ts
-│  │  └─ typography.ts
-│  ├─ types
-│  │  └─ index.ts
-│  └─ utils
-│     ├─ constants.ts
-│     └─ helpers.ts
-├─ structure.txt
-└─ tsconfig.json
+### 👤 Patient
+- Secure authentication
+- Doctor search & discovery
+- Doctor profiles
+- Appointment booking
+- Appointment history & status
+- Saved doctors
+- Medical records
+- Profile management
+- Payment methods
+- Notifications
+- Privacy & support settings
 
-```
-```
-ShifaConnect
-├─ app.json
-├─ App.tsx
-├─ assets
-│  ├─ favicon.png
-│  ├─ icon.png
-│  └─ splash-icon.png
-├─ eas.json
-├─ index.ts
-├─ metro.config.js
-├─ package-lock.json
-├─ package.json
-├─ README.md
-├─ src
-│  ├─ assets
-│  │  ├─ fonts
-│  │  │  ├─ Poppins-Black.ttf
-│  │  │  ├─ Poppins-BlackItalic.ttf
-│  │  │  ├─ Poppins-Bold.ttf
-│  │  │  ├─ Poppins-BoldItalic.ttf
-│  │  │  ├─ Poppins-ExtraBold.ttf
-│  │  │  ├─ Poppins-ExtraBoldItalic.ttf
-│  │  │  ├─ Poppins-ExtraLight.ttf
-│  │  │  ├─ Poppins-ExtraLightItalic.ttf
-│  │  │  ├─ Poppins-Italic.ttf
-│  │  │  ├─ Poppins-Light.ttf
-│  │  │  ├─ Poppins-LightItalic.ttf
-│  │  │  ├─ Poppins-Medium.ttf
-│  │  │  ├─ Poppins-MediumItalic.ttf
-│  │  │  ├─ Poppins-Regular.ttf
-│  │  │  ├─ Poppins-SemiBold.ttf
-│  │  │  ├─ Poppins-SemiBoldItalic.ttf
-│  │  │  ├─ Poppins-Thin.ttf
-│  │  │  └─ Poppins-ThinItalic.ttf
-│  │  └─ images
-│  │     └─ logo.png
-│  ├─ components
-│  │  ├─ AppointmentCard.tsx
-│  │  ├─ DoctorCard.tsx
-│  │  ├─ EmptyState.tsx
-│  │  ├─ GlassmorphicCard.tsx
-│  │  ├─ GradientButton.tsx
-│  │  ├─ Header.tsx
-│  │  ├─ NetworkStatus.tsx
-│  │  ├─ SearchBar.tsx
-│  │  ├─ ShifaLogo.tsx
-│  │  ├─ SkeletonLoader.tsx
-│  │  ├─ StatCard.tsx
-│  │  ├─ StatusBadge.tsx
-│  │  └─ Toast.tsx
-│  ├─ context
-│  │  ├─ AuthContext.tsx
-│  │  ├─ LanguageContext.tsx
-│  │  └─ ThemeContext.tsx
-│  ├─ firebase
-│  │  └─ config.ts
-│  ├─ hooks
-│  │  ├─ useAuth.ts
-│  │  ├─ useLanguage.ts
-│  │  ├─ useNetwork.ts
-│  │  └─ useTheme.ts
-│  ├─ localization
-│  │  ├─ en.json
-│  │  ├─ index.ts
-│  │  └─ ur.json
-│  ├─ navigation
-│  │  ├─ AdminNavigator.tsx
-│  │  ├─ AppNavigator.tsx
-│  │  ├─ AuthNavigator.tsx
-│  │  ├─ DoctorNavigator.tsx
-│  │  └─ PatientNavigator.tsx
-│  ├─ screens
-│  │  ├─ admin
-│  │  │  ├─ AdminDashboardScreen.tsx
-│  │  │  ├─ AdminNotificationsScreen.tsx
-│  │  │  ├─ AdminSettingsScreen.tsx
-│  │  │  ├─ AllAppointmentsScreen.tsx
-│  │  │  ├─ AnalyticsScreen.tsx
-│  │  │  ├─ ManageDoctorsScreen.tsx
-│  │  │  └─ ManageUsersScreen.tsx
-│  │  ├─ auth
-│  │  │  ├─ ForgotPasswordScreen.tsx
-│  │  │  ├─ LoginScreen.tsx
-│  │  │  ├─ RegisterScreen.tsx
-│  │  │  └─ RoleSelectScreen.tsx
-│  │  ├─ doctor
-│  │  │  ├─ AppointmentRequestsScreen.tsx
-│  │  │  ├─ DoctorDashboardScreen.tsx
-│  │  │  ├─ DoctorSettingsScreen.tsx
-│  │  │  ├─ EarningsScreen.tsx
-│  │  │  ├─ ManageScheduleScreen.tsx
-│  │  │  └─ PatientHistoryScreen.tsx
-│  │  ├─ onboarding
-│  │  │  └─ OnboardingScreen.tsx
-│  │  ├─ patient
-│  │  │  ├─ AboutScreen.tsx
-│  │  │  ├─ AppointmentDetailScreen.tsx
-│  │  │  ├─ BookAppointmentScreen.tsx
-│  │  │  ├─ DoctorDetailScreen.tsx
-│  │  │  ├─ EditProfileScreen.tsx
-│  │  │  ├─ HelpSupportScreen.tsx
-│  │  │  ├─ MedicalRecordsScreen.tsx
-│  │  │  ├─ MyAppointmentsScreen.tsx
-│  │  │  ├─ NotificationSettingsScreen.tsx
-│  │  │  ├─ PatientHomeScreen.tsx
-│  │  │  ├─ PatientProfileScreen.tsx
-│  │  │  ├─ PatientSettingsScreen.tsx
-│  │  │  ├─ PaymentMethodsScreen.tsx
-│  │  │  ├─ PrivacyPolicyScreen.tsx
-│  │  │  ├─ PrivacySettingsScreen.tsx
-│  │  │  ├─ SavedDoctorsScreen.tsx
-│  │  │  ├─ SearchDoctorScreen.tsx
-│  │  │  └─ TermsScreen.tsx
-│  │  └─ SplashScreen.tsx
-│  ├─ services
-│  │  ├─ firebase.ts
-│  │  ├─ notifications.ts
-│  │  └─ storage.ts
-│  ├─ theme
-│  │  ├─ colors.ts
-│  │  ├─ index.ts
-│  │  ├─ spacing.ts
-│  │  └─ typography.ts
-│  ├─ types
-│  │  └─ index.ts
-│  └─ utils
-│     ├─ constants.ts
-│     └─ helpers.ts
-├─ structure.txt
-└─ tsconfig.json
+### 👨‍⚕️ Doctor
+- Doctor dashboard
+- Appointment request management
+- Schedule & availability management
+- Patient history
+- Earnings overview
+- Profile & settings
 
-```
-```
-ShifaConnect
-├─ app.json
-├─ App.tsx
-├─ assets
-│  ├─ favicon.png
-│  ├─ icon.png
-│  └─ splash-icon.png
-├─ eas.json
-├─ index.ts
-├─ metro.config.js
-├─ package-lock.json
-├─ package.json
-├─ README.md
-├─ src
-│  ├─ assets
-│  │  ├─ fonts
-│  │  │  ├─ Poppins-Black.ttf
-│  │  │  ├─ Poppins-BlackItalic.ttf
-│  │  │  ├─ Poppins-Bold.ttf
-│  │  │  ├─ Poppins-BoldItalic.ttf
-│  │  │  ├─ Poppins-ExtraBold.ttf
-│  │  │  ├─ Poppins-ExtraBoldItalic.ttf
-│  │  │  ├─ Poppins-ExtraLight.ttf
-│  │  │  ├─ Poppins-ExtraLightItalic.ttf
-│  │  │  ├─ Poppins-Italic.ttf
-│  │  │  ├─ Poppins-Light.ttf
-│  │  │  ├─ Poppins-LightItalic.ttf
-│  │  │  ├─ Poppins-Medium.ttf
-│  │  │  ├─ Poppins-MediumItalic.ttf
-│  │  │  ├─ Poppins-Regular.ttf
-│  │  │  ├─ Poppins-SemiBold.ttf
-│  │  │  ├─ Poppins-SemiBoldItalic.ttf
-│  │  │  ├─ Poppins-Thin.ttf
-│  │  │  └─ Poppins-ThinItalic.ttf
-│  │  └─ images
-│  │     └─ logo.png
-│  ├─ components
-│  │  ├─ AppointmentCard.tsx
-│  │  ├─ DoctorCard.tsx
-│  │  ├─ EmptyState.tsx
-│  │  ├─ GlassmorphicCard.tsx
-│  │  ├─ GradientButton.tsx
-│  │  ├─ Header.tsx
-│  │  ├─ NetworkStatus.tsx
-│  │  ├─ SearchBar.tsx
-│  │  ├─ ShifaLogo.tsx
-│  │  ├─ SkeletonLoader.tsx
-│  │  ├─ StatCard.tsx
-│  │  ├─ StatusBadge.tsx
-│  │  └─ Toast.tsx
-│  ├─ context
-│  │  ├─ AuthContext.tsx
-│  │  ├─ LanguageContext.tsx
-│  │  └─ ThemeContext.tsx
-│  ├─ firebase
-│  │  └─ config.ts
-│  ├─ hooks
-│  │  ├─ useAuth.ts
-│  │  ├─ useLanguage.ts
-│  │  ├─ useNetwork.ts
-│  │  └─ useTheme.ts
-│  ├─ localization
-│  │  ├─ en.json
-│  │  ├─ index.ts
-│  │  └─ ur.json
-│  ├─ navigation
-│  │  ├─ AdminNavigator.tsx
-│  │  ├─ AppNavigator.tsx
-│  │  ├─ AuthNavigator.tsx
-│  │  ├─ DoctorNavigator.tsx
-│  │  └─ PatientNavigator.tsx
-│  ├─ screens
-│  │  ├─ admin
-│  │  │  ├─ AdminDashboardScreen.tsx
-│  │  │  ├─ AdminNotificationsScreen.tsx
-│  │  │  ├─ AdminSettingsScreen.tsx
-│  │  │  ├─ AllAppointmentsScreen.tsx
-│  │  │  ├─ AnalyticsScreen.tsx
-│  │  │  ├─ ManageDoctorsScreen.tsx
-│  │  │  └─ ManageUsersScreen.tsx
-│  │  ├─ auth
-│  │  │  ├─ ForgotPasswordScreen.tsx
-│  │  │  ├─ LoginScreen.tsx
-│  │  │  ├─ RegisterScreen.tsx
-│  │  │  └─ RoleSelectScreen.tsx
-│  │  ├─ doctor
-│  │  │  ├─ AppointmentRequestsScreen.tsx
-│  │  │  ├─ DoctorDashboardScreen.tsx
-│  │  │  ├─ DoctorSettingsScreen.tsx
-│  │  │  ├─ EarningsScreen.tsx
-│  │  │  ├─ ManageScheduleScreen.tsx
-│  │  │  └─ PatientHistoryScreen.tsx
-│  │  ├─ onboarding
-│  │  │  └─ OnboardingScreen.tsx
-│  │  ├─ patient
-│  │  │  ├─ AboutScreen.tsx
-│  │  │  ├─ AppointmentDetailScreen.tsx
-│  │  │  ├─ BookAppointmentScreen.tsx
-│  │  │  ├─ DoctorDetailScreen.tsx
-│  │  │  ├─ EditProfileScreen.tsx
-│  │  │  ├─ HelpSupportScreen.tsx
-│  │  │  ├─ MedicalRecordsScreen.tsx
-│  │  │  ├─ MyAppointmentsScreen.tsx
-│  │  │  ├─ NotificationSettingsScreen.tsx
-│  │  │  ├─ PatientHomeScreen.tsx
-│  │  │  ├─ PatientProfileScreen.tsx
-│  │  │  ├─ PatientSettingsScreen.tsx
-│  │  │  ├─ PaymentMethodsScreen.tsx
-│  │  │  ├─ PrivacyPolicyScreen.tsx
-│  │  │  ├─ PrivacySettingsScreen.tsx
-│  │  │  ├─ SavedDoctorsScreen.tsx
-│  │  │  ├─ SearchDoctorScreen.tsx
-│  │  │  └─ TermsScreen.tsx
-│  │  └─ SplashScreen.tsx
-│  ├─ services
-│  │  ├─ firebase.ts
-│  │  ├─ notifications.ts
-│  │  └─ storage.ts
-│  ├─ theme
-│  │  ├─ colors.ts
-│  │  ├─ index.ts
-│  │  ├─ spacing.ts
-│  │  └─ typography.ts
-│  ├─ types
-│  │  └─ index.ts
-│  └─ utils
-│     ├─ constants.ts
-│     └─ helpers.ts
-├─ structure.txt
-└─ tsconfig.json
+### 🛡️ Admin
+- Admin dashboard
+- User management
+- Doctor management
+- Appointment management
+- Real-time statistics
+- Analytics
+- Notifications
+- Admin settings
 
+## 🛠️ Tech Stack
+
+- **React Native**
+- **TypeScript**
+- **Expo**
+- **Firebase Authentication**
+- **Cloud Firestore**
+- **React Navigation**
+- **Expo Notifications**
+- **Expo Fonts**
+- **Poppins**
+- **Git & GitHub**
+
+## 🏗️ Architecture
+
+```text
+SmartShifaConnect/
+├── assets/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── context/
+│   ├── firebase/
+│   ├── hooks/
+│   ├── localization/
+│   ├── navigation/
+│   ├── screens/
+│   │   ├── admin/
+│   │   ├── auth/
+│   │   ├── doctor/
+│   │   ├── onboarding/
+│   │   └── patient/
+│   ├── services/
+│   ├── theme/
+│   ├── types/
+│   └── utils/
+├── App.tsx
+├── app.json
+├── eas.json
+├── package.json
+├── tsconfig.json
+└── README.md
+````
+
+## 🔥 Firebase
+
+Smart ShifaConnect uses Firebase for authentication and real-time cloud data.
+
+```text
+Firestore
+├── users
+├── doctors
+└── appointments
 ```
+
+The application uses real-time Firestore listeners for live updates across appointments, users, doctors, and administrative statistics.
+
+## 🎨 UI / UX
+
+* Modern healthcare-focused design
+* Clean and responsive layouts
+* Reusable components
+* Consistent design system
+* Poppins typography
+* Light & dark themes
+* Loading & empty states
+* Error handling
+* Network status awareness
+* Professional navigation
+
+## 🌍 Localization
+
+Supported languages:
+
+* 🇬🇧 English
+* 🇵🇰 Urdu
+
+```text
+src/localization/
+├── en.json
+├── ur.json
+└── index.ts
+```
+
+## 🔐 Security
+
+Sensitive credentials and private configuration should never be committed to the repository.
+
+```text
+❌ Private keys
+❌ Firebase service-account files
+❌ API secrets
+❌ Admin credentials
+❌ Production certificates
+❌ Sensitive environment variables
+```
+
+Firebase access should be protected through **Authentication and Firestore Security Rules**.
+
+## ⚡ Getting Started
+
+### Requirements
+
+* Node.js
+* npm
+* Expo
+* Android Studio or Android device
+* Xcode for iOS development
+
+### Installation
+
+```bash
+git clone https://github.com/izharahmaad/SmartShifaConnect.git
+cd SmartShifaConnect
+npm install
+npx expo start
+```
+
+### Android
+
+```bash
+npx expo start --android
+```
+
+### iOS
+
+```bash
+npx expo start --ios
+```
+
+## 📦 Production Build
+
+Install EAS CLI:
+
+```bash
+npm install -g eas-cli
+```
+
+Login:
+
+```bash
+eas login
+```
+
+Build:
+
+```bash
+eas build
+```
+
+Android:
+
+```bash
+eas build --platform android
+```
+
+iOS:
+
+```bash
+eas build --platform ios
+```
+
+## 🗺️ Roadmap
+
+* [ ] Video consultations
+* [ ] Online doctor consultations
+* [ ] Digital prescriptions
+* [ ] Payment gateway
+* [ ] Cloud document storage
+* [ ] Advanced healthcare analytics
+* [ ] AI-assisted healthcare features
+
+## 🤝 Contributing
+
+Contributions and improvements are welcome.
+
+```bash
+git checkout -b feature/your-feature
+git add .
+git commit -m "Add your feature"
+git push origin feature/your-feature
+```
+
+Open a Pull Request after pushing your branch.
+
+## 👨‍💻 Author
+
+### Izhar Ahmad
+
+**App Developer · React Native Developer · AI & Machine Learning Enthusiast**
+
+GitHub:
+[https://github.com/izharahmaad](https://github.com/izharahmaad)
+
+---
+
+<div align="center">
+
+### 🏥 Smart ShifaConnect
+
+**Smarter Healthcare. Better Connections.**
+
+Built with **React Native · TypeScript · Expo · Firebase**
+
+⭐ Star the repository if you find it useful.
+
+</div>
+
